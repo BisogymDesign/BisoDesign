@@ -455,6 +455,328 @@ body {
   container-type: inline-size;
 }
 
+/* ---------- Christmas (seasonal; components switch themselves off after the dates in lib/season.ts) ---------- */
+
+@keyframes xmas-sheen {
+  to {
+    background-position: -200% center;
+  }
+}
+@keyframes xmas-twinkle {
+  0% {
+    opacity: 0.55;
+    filter: brightness(0.8);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1.4);
+  }
+}
+.xmas-gold-text {
+  background: linear-gradient(90deg, #f5c96a, #fff3c4 35%, #e0a83a 55%, #f5c96a 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: xmas-sheen 5s linear infinite;
+}
+.xmas-shimmer {
+  background: linear-gradient(110deg, transparent 30%, rgba(245, 201, 106, 0.16) 50%, transparent 70%);
+  background-size: 250% 100%;
+  animation: xmas-sheen 3.5s linear infinite;
+}
+.xmas-gift-icon {
+  background: linear-gradient(135deg, #dc2626, #7f1d1d);
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.55), inset 0 0 0 1px rgba(245, 201, 106, 0.45);
+}
+.xmas-card {
+  box-shadow: 0 0 0 1px rgba(245, 201, 106, 0.3), 0 0 70px -24px rgba(220, 38, 38, 0.6);
+}
+.xmas-ribbon {
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  box-shadow: 0 6px 20px -4px rgba(220, 38, 38, 0.8), inset 0 0 0 1px rgba(245, 201, 106, 0.55);
+}
+.xmas-badge {
+  background: linear-gradient(90deg, rgba(220, 38, 38, 0.22), rgba(22, 101, 52, 0.22));
+  border: 1px solid rgba(245, 201, 106, 0.45);
+  box-shadow: 0 0 24px -6px rgba(245, 201, 106, 0.55);
+  transition: box-shadow 0.3s;
+}
+.xmas-badge:hover {
+  box-shadow: 0 0 34px -4px rgba(245, 201, 106, 0.8);
+}
+.xmas-panel {
+  background: radial-gradient(120% 100% at 0% 0%, rgba(220, 38, 38, 0.34), transparent 55%),
+    radial-gradient(100% 100% at 100% 100%, rgba(22, 101, 52, 0.42), transparent 60%),
+    linear-gradient(160deg, #170a0f, #0a1510);
+  border: 1px solid rgba(245, 201, 106, 0.25);
+  box-shadow: 0 40px 120px -40px rgba(220, 38, 38, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.xmas-lights {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 30px;
+  background-image: radial-gradient(circle, #ff5a5a 0 3.5px, rgba(255, 90, 90, 0.35) 5px, transparent 11px),
+    radial-gradient(circle, #ffd76a 0 3.5px, rgba(255, 215, 106, 0.35) 5px, transparent 11px),
+    radial-gradient(circle, #4ade80 0 3.5px, rgba(74, 222, 128, 0.35) 5px, transparent 11px);
+  background-size: 84px 30px;
+  background-position: 0 2px, 28px 10px, 56px 2px;
+  animation: xmas-twinkle 1.8s ease-in-out infinite alternate;
+}
+.xmas-digit {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(245, 201, 106, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 30px -15px rgba(0, 0, 0, 0.8);
+}
+.xmas-cta {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.85rem 1.6rem;
+  font-weight: 700;
+  color: #1a0d00;
+  background: linear-gradient(90deg, #f5c96a, #fff0b8 50%, #e8a93a);
+  background-size: 200% auto;
+  box-shadow: 0 10px 40px -10px rgba(245, 201, 106, 0.85);
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: xmas-sheen 4s linear infinite;
+}
+.xmas-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 50px -10px rgba(245, 201, 106, 1);
+}
+
+/* 3D gift box — all sizes from --s */
+.gift-stage {
+  --s: 150px;
+  position: relative;
+  height: calc(var(--s) * 2.4);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+@media (min-width: 768px) {
+  .gift-stage {
+    --s: 190px;
+  }
+}
+.gift-glow {
+  position: absolute;
+  width: calc(var(--s) * 2.2);
+  height: calc(var(--s) * 2.2);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 201, 106, 0.35), rgba(220, 38, 38, 0.15) 45%, transparent 70%);
+  filter: blur(10px);
+  transition: transform 1s, opacity 1s;
+  opacity: 0.6;
+}
+.is-open .gift-glow {
+  transform: scale(1.25);
+  opacity: 1;
+}
+/* the 3D box lives in its own layer so the 2D tag and sparkles always paint on top of it */
+.gift-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+}
+.gift-spin {
+  position: relative;
+  width: 0;
+  height: 0;
+  top: calc(var(--s) * 0.4);
+  transform-style: preserve-3d;
+  animation: gift-spin 18s linear infinite;
+}
+@keyframes gift-spin {
+  from {
+    transform: rotateX(-18deg) rotateY(0deg);
+  }
+  to {
+    transform: rotateX(-18deg) rotateY(360deg);
+  }
+}
+.gift,
+.gift-body,
+.gift-lid {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.gift-face {
+  position: absolute;
+  width: var(--s);
+  height: calc(var(--s) * 0.78);
+  left: calc(var(--s) * -0.5);
+  top: calc(var(--s) * -0.39);
+  border-radius: 4px;
+  background: linear-gradient(90deg, transparent 43%, #e0a83a 43%, #fff0b8 50%, #d39a33 57%, transparent 57%),
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.18), transparent 55%), linear-gradient(165deg, #e02424, #7f1d1d);
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.35);
+}
+.gift-front {
+  transform: translateZ(calc(var(--s) * 0.5));
+}
+.gift-back {
+  transform: rotateY(180deg) translateZ(calc(var(--s) * 0.5));
+}
+.gift-right {
+  transform: rotateY(90deg) translateZ(calc(var(--s) * 0.5));
+  filter: brightness(0.78);
+}
+.gift-left {
+  transform: rotateY(-90deg) translateZ(calc(var(--s) * 0.5));
+  filter: brightness(0.78);
+}
+.gift-lid {
+  transform: translateY(calc(var(--s) * -0.51));
+  transition: transform 1.1s cubic-bezier(0.2, 1.35, 0.4, 1);
+}
+.is-open .gift-lid {
+  transform: translateY(calc(var(--s) * -1.45)) rotateX(-24deg) rotateZ(-16deg);
+}
+.gift-lface {
+  position: absolute;
+  width: calc(var(--s) * 1.08);
+  height: calc(var(--s) * 0.24);
+  left: calc(var(--s) * -0.54);
+  top: calc(var(--s) * -0.12);
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent 43%, #e0a83a 43%, #fff0b8 50%, #d39a33 57%, transparent 57%),
+    linear-gradient(165deg, #ef4444, #991b1b);
+  box-shadow: inset 0 -6px 12px rgba(0, 0, 0, 0.3);
+}
+.gift-lfront {
+  transform: translateZ(calc(var(--s) * 0.54));
+}
+.gift-lback {
+  transform: rotateY(180deg) translateZ(calc(var(--s) * 0.54));
+}
+.gift-lright {
+  transform: rotateY(90deg) translateZ(calc(var(--s) * 0.54));
+  filter: brightness(0.8);
+}
+.gift-lleft {
+  transform: rotateY(-90deg) translateZ(calc(var(--s) * 0.54));
+  filter: brightness(0.8);
+}
+.gift-ltop {
+  position: absolute;
+  width: calc(var(--s) * 1.08);
+  height: calc(var(--s) * 1.08);
+  left: calc(var(--s) * -0.54);
+  top: calc(var(--s) * -0.54);
+  border-radius: 4px;
+  transform: rotateX(90deg) translateZ(calc(var(--s) * 0.12));
+  background: linear-gradient(90deg, transparent 43%, #f5c96a 43%, #fff0b8 50%, #e0a83a 57%, transparent 57%),
+    linear-gradient(0deg, transparent 43%, #f5c96a 43%, #fff0b8 50%, #e0a83a 57%, transparent 57%),
+    radial-gradient(circle at 35% 35%, #f87171, #b91c1c 60%, #7f1d1d);
+}
+.gift-bow {
+  position: absolute;
+  width: calc(var(--s) * 0.42);
+  height: calc(var(--s) * 0.3);
+  top: calc(var(--s) * -0.4);
+  border: calc(var(--s) * 0.065) solid #f5c96a;
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(245, 201, 106, 0.5), inset 0 0 8px rgba(0, 0, 0, 0.3);
+}
+.gift-bow-l {
+  left: calc(var(--s) * -0.42);
+  transform: rotateZ(-28deg);
+}
+.gift-bow-r {
+  left: 0;
+  transform: rotateZ(28deg);
+}
+.gift-knot {
+  position: absolute;
+  width: calc(var(--s) * 0.16);
+  height: calc(var(--s) * 0.16);
+  left: calc(var(--s) * -0.08);
+  top: calc(var(--s) * -0.26);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff6d0, #e0a83a 60%, #a8741f);
+}
+.gift-tag {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  padding: 0.9rem 1.4rem;
+  border-radius: 1.4rem;
+  text-align: center;
+  color: #2a1404;
+  background: radial-gradient(circle at 30% 20%, #fff6d0, #f5c96a 55%, #d39a33);
+  box-shadow: 0 0 60px rgba(245, 201, 106, 0.8), 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+  transform: translate(-50%, 0%) scale(0.3);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.2, 1.45, 0.4, 1) 0.3s, opacity 0.5s 0.3s;
+  pointer-events: none;
+}
+.is-open .gift-tag {
+  transform: translate(-50%, -78%) scale(1);
+  opacity: 1;
+}
+.gift-spark {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 46%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+.gift-spark-gold {
+  background: #f5c96a;
+  box-shadow: 0 0 12px #f5c96a;
+}
+.is-open .gift-spark {
+  animation: gift-burst 1.5s ease-out forwards;
+}
+@keyframes gift-burst {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1);
+    opacity: 0;
+  }
+}
+.gift-hint {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(245, 201, 106, 0.7);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gift-spin,
+  .xmas-lights,
+  .xmas-gold-text,
+  .xmas-shimmer,
+  .xmas-cta {
+    animation: none !important;
+  }
+}
+
 /* ---------- Catalogue flip-book ---------- */
 
 .catalog-leaf {

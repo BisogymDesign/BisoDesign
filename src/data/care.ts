@@ -57,5 +57,6 @@ export const carePlans: (PricingPackage & { monthly: number; href: string })[] =
 export const interests: Record<string, string> = {
   redesign: "a website redesign",
   "care-check": "a free website health check",
+  christmas: "the Christmas offer (15% off a new website or redesign)",
   ...Object.fromEntries(carePlans.map((p) => [p.id, `the ${p.name} care plan (£${p.monthly}/month)`])),
 };

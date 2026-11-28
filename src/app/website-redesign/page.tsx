@@ -8,6 +8,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import PricingCard from "@/components/PricingCard";
 import FaqAccordion from "@/components/FaqAccordion";
 import BeforeAfter from "@/components/BeforeAfter";
+import OfferTerms from "@/components/christmas/OfferTerms";
 
 export const metadata: Metadata = {
   title: "Website Redesign Services UK — Bespoke, Hand-Coded Redesigns",
@@ -353,10 +354,11 @@ export default function WebsiteRedesignPage() {
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {PACKAGES.map((pkg, i) => (
             <ScrollReveal key={pkg.id} delay={i * 0.08} className="h-full">
-              <PricingCard pkg={pkg} href="/about?interest=redesign#contact" cta={`Start with ${pkg.name}`} />
+              <PricingCard pkg={pkg} href="/about?interest=redesign#contact" cta={`Start with ${pkg.name}`} offer />
             </ScrollReveal>
           ))}
         </div>
+        <OfferTerms />
 
         {/* Add-ons */}
         <ScrollReveal className="mt-16">

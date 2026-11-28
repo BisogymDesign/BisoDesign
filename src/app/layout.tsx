@@ -9,6 +9,8 @@ import AmbientBackground from "@/components/AmbientBackground";
 import { Analytics } from "@vercel/analytics/react";
 import PageTransition from "@/components/PageTransition";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import Snowfall from "@/components/christmas/Snowfall";
+import OfferPill from "@/components/christmas/OfferPill";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -110,6 +112,9 @@ export default async function RootLayout({
           socialLinks={content.socialLinks}
         />
         <WhatsAppButton number={content.whatsappNumber} message={content.whatsappMessage} />
+        {/* Seasonal: snowfall + Christmas offer (both switch themselves off after the dates in lib/season.ts) */}
+        <Snowfall />
+        <OfferPill />
         {/* Cookieless visitor statistics — enable "Analytics" in the Vercel project to see the data */}
         <Analytics />
       </body>

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { solutions } from "@/data/solutions";
 import { templates } from "@/data/templates";
 import { interests } from "@/data/care";
+import { CHRISTMAS_OFFER, isOfferActive } from "@/lib/season";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -23,9 +24,13 @@ export default function ContactForm() {
       ? `"${solution.title}"`
       : template
         ? `a website like the "${template.name}" template (${template.industry})`
-        : interests[params.get("interest") ?? ""] ?? null;
+        : interests[params.get("interest") ?? ""] ?? (params.get("offer") === "christmas" ? "a new website" : null);
+    const offerNote =
+      params.get("offer") === "christmas" && isOfferActive()
+        ? `\nI'd like to use the ${CHRISTMAS_OFFER.name} (${CHRISTMAS_OFFER.percent}% off).`
+        : "";
     if (interest && messageRef.current && !messageRef.current.value) {
-      messageRef.current.value = `Hi! I'm interested in ${interest}.\n\nMy business: \nWhat I'd like to achieve: `;
+      messageRef.current.value = `Hi! I'm interested in ${interest}.${offerNote}\n\nMy business: \nWhat I'd like to achieve: `;
     }
   }, []);
 

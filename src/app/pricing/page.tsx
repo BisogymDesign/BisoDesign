@@ -2,6 +2,7 @@ import { readContent } from "@/lib/store";
 import ScrollReveal from "@/components/ScrollReveal";
 import PricingCard from "@/components/PricingCard";
 import FaqAccordion from "@/components/FaqAccordion";
+import OfferTerms from "@/components/christmas/OfferTerms";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -46,10 +47,11 @@ export default async function PricingPage() {
       <div className="mt-16 grid gap-6 md:grid-cols-3">
         {content.pricing.map((pkg, i) => (
           <ScrollReveal key={pkg.id} delay={i * 0.1} className="h-full">
-            <PricingCard pkg={pkg} />
+            <PricingCard pkg={pkg} offer />
           </ScrollReveal>
         ))}
       </div>
+      <OfferTerms />
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         <ScrollReveal className="h-full">

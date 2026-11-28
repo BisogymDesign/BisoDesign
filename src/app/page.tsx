@@ -12,6 +12,9 @@ import SavingsCalculator from "@/components/SavingsCalculator";
 import Comparison from "@/components/Comparison";
 import SiteMockup from "@/components/SiteMockup";
 import { templates } from "@/data/templates";
+import OfferTerms from "@/components/christmas/OfferTerms";
+import ChristmasGift from "@/components/christmas/ChristmasGift";
+import HeroOfferBadge from "@/components/christmas/HeroOfferBadge";
 
 const pains = [
   {
@@ -97,10 +100,7 @@ export default async function HomePage() {
         <div className="scanline" aria-hidden />
         <div className="relative z-10 mx-auto w-full max-w-6xl">
           <div className="max-w-3xl">
-            <div className="chip !border-flare-cyan/30 !text-flare-cyan">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-              Available for new projects
-            </div>
+            <HeroOfferBadge />
             <p className="mt-6 font-label text-xs uppercase tracking-[0.28em] text-flare-peach/90">
               {content.tagline}
             </p>
@@ -360,8 +360,11 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* ── Seasonal offer (renders nothing outside the offer dates) ── */}
+      <ChristmasGift />
+
       {/* ── Pricing ── */}
-      <section className="mx-auto max-w-6xl px-6 py-24">
+      <section id="pricing" className="mx-auto max-w-6xl scroll-mt-28 px-6 py-24">
         <SectionHeading
           label="Pricing"
           title="Straightforward packages"
@@ -370,10 +373,11 @@ export default async function HomePage() {
         <div className="grid gap-6 md:grid-cols-3">
           {content.pricing.map((pkg, i) => (
             <ScrollReveal key={pkg.id} delay={i * 0.1} className="h-full">
-              <PricingCard pkg={pkg} />
+              <PricingCard pkg={pkg} offer />
             </ScrollReveal>
           ))}
         </div>
+        <OfferTerms />
       </section>
 
       {/* ── Final CTA ── */}
