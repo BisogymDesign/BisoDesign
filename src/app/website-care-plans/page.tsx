@@ -7,9 +7,9 @@ import PricingCard from "@/components/PricingCard";
 import FaqAccordion from "@/components/FaqAccordion";
 
 export const metadata: Metadata = {
-  title: "Website Care Plans UK — Monthly Website Maintenance from £29",
+  title: "Website Care Plans & Maintenance Packages UK — from £29/month",
   description:
-    "Website care plans for UK businesses: backups, security updates, uptime monitoring, monthly changes and plain-English Google reports. Fixed monthly prices from £29, looked after remotely anywhere in the UK.",
+    "Website maintenance packages for UK businesses: backups, security updates, uptime monitoring, monthly changes and plain-English Google reports. Three care plans with fixed monthly prices from £29, looked after remotely anywhere in the UK.",
   alternates: { canonical: "/website-care-plans" },
 };
 
@@ -37,7 +37,28 @@ const WITH = [
   "One fixed monthly price, no surprise invoices",
 ];
 
+/** Plan comparison — rows are the questions people actually compare maintenance packages on. */
+const COMPARE: { row: string; cells: (string | boolean)[] }[] = [
+  { row: "Backups", cells: [true, true, true] },
+  { row: "Security & software updates", cells: [true, true, true] },
+  { row: "Uptime monitoring & alerts", cells: [true, true, true] },
+  { row: "Monthly health check (speed, forms, links)", cells: [true, true, true] },
+  { row: "Changes included each month", cells: ["30 min", "2 hours", "4 hours"] },
+  { row: "Plain-English Google report", cells: [false, true, true] },
+  { row: "Ongoing SEO improvements", cells: [false, true, true] },
+  { row: "Support response", cells: ["Normal", "Same working day", "Same working day"] },
+  { row: "Automations monitored", cells: [false, false, true] },
+  { row: "New page every quarter", cells: [false, false, true] },
+  { row: "Quarterly strategy call", cells: [false, false, true] },
+];
+
 const FAQ = [
+  {
+    id: "cp-cost",
+    question: "How much does website maintenance cost?",
+    answer:
+      "My website maintenance packages are £29, £59 or £99 a month. Essential covers backups, security, monitoring and small changes; Growth adds up to 2 hours of changes, SEO improvements and a monthly Google report; Partner adds 4 hours, automation monitoring and a new page every quarter.",
+  },
   {
     id: "cp-what",
     question: "What is a website care plan?",
@@ -115,13 +136,14 @@ export default function WebsiteCarePlansPage() {
 
       {/* Hero */}
       <ScrollReveal>
-        <p className="hud-label">Website care plans · UK-wide</p>
+        <p className="hud-label">Website care plans & maintenance · UK-wide</p>
         <h1 className="mt-4 max-w-4xl font-heading text-4xl font-extrabold leading-tight md:text-6xl">
           Website care plans: your site kept <span className="text-gradient">safe, fast and up to date</span>.
         </h1>
         <p className="mt-6 max-w-2xl text-muted md:text-lg">
-          You&apos;ve got a business to run. For one fixed monthly fee, I look after your website — backups, security,
-          monitoring and the changes you need — so it keeps working for you and you never have to think about it.
+          You&apos;ve got a business to run. With a simple website maintenance package — one fixed monthly fee — I look
+          after your site: backups, security, monitoring and the changes you need, so it keeps working for you and you
+          never have to think about it.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#plans" className="btn-primary">
@@ -166,6 +188,93 @@ export default function WebsiteCarePlansPage() {
           ))}
         </div>
       </div>
+
+      {/* Comparison table */}
+      <ScrollReveal className="mt-20">
+        <p className="hud-label">Side by side</p>
+        <h2 className="mt-3 font-heading text-3xl font-bold md:text-4xl">Website maintenance packages compared</h2>
+      </ScrollReveal>
+      <ScrollReveal className="mt-8">
+        <div className="glass neon overflow-x-auto overflow-y-hidden rounded-3xl">
+          <table className="w-full min-w-[560px] text-left text-sm">
+            <thead>
+              <tr className="border-b border-white/10">
+                <th className="p-4 font-label text-xs uppercase tracking-[0.16em] text-muted">What&apos;s included</th>
+                {carePlans.map((p) => (
+                  <th key={p.id} className={`p-4 text-center ${p.highlighted ? "bg-white/[0.04]" : ""}`}>
+                    <span className="block font-heading text-base font-bold">{p.name}</span>
+                    <span className="block font-heading text-lg font-extrabold text-gradient">£{p.monthly}/mo</span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {COMPARE.map((r) => (
+                <tr key={r.row} className="border-b border-white/5 last:border-0">
+                  <td className="p-4 text-ink/90">{r.row}</td>
+                  {r.cells.map((c, i) => (
+                    <td key={i} className={`p-4 text-center ${carePlans[i].highlighted ? "bg-white/[0.04]" : ""}`}>
+                      {c === true ? (
+                        <span className="text-flare-cyan" aria-label="Included">✓</span>
+                      ) : c === false ? (
+                        <span className="text-muted/50" aria-label="Not included">—</span>
+                      ) : (
+                        <span className="font-semibold">{c}</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </ScrollReveal>
+
+      {/* Example monthly report */}
+      <ScrollReveal className="mt-20">
+        <div className="grid items-center gap-10 md:grid-cols-[1fr_1.1fr]">
+          <div>
+            <p className="hud-label">Every month, in your inbox</p>
+            <h2 className="mt-3 font-heading text-3xl font-bold">You always know what was done</h2>
+            <p className="mt-4 text-muted">
+              No vague invoices. Each month you get a short, plain-English report: what was checked, what was changed,
+              and how your website is doing on Google — with one or two suggestions for what would help most next.
+            </p>
+          </div>
+          <div className="glass neon neon-on rounded-3xl p-6">
+            <div className="flex items-center justify-between">
+              <p className="font-heading text-lg font-bold">Care report · November</p>
+              <span className="chip">Example</span>
+            </div>
+            <div className="mt-5 grid grid-cols-3 gap-3">
+              {[
+                ["Uptime", "100%"],
+                ["Forms tested", "4/4"],
+                ["Changes done", "5"],
+              ].map(([l, v]) => (
+                <div key={l} className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                  <p className="text-xs text-muted">{l}</p>
+                  <p className="font-heading text-xl font-extrabold text-gradient">{v}</p>
+                </div>
+              ))}
+            </div>
+            <ul className="mt-5 space-y-2.5 text-sm">
+              {[
+                ["✓", "Security updates applied, backups verified"],
+                ["✓", "Winter prices and Christmas opening hours published"],
+                ["✓", "Contact and quote forms tested end to end"],
+                ["↗", "Google: more people found you for “emergency plumber” this month"],
+                ["→", "Next: add a page for the town you get most calls from"],
+              ].map(([icon, text]) => (
+                <li key={text} className="flex gap-3">
+                  <span className="w-4 flex-none text-flare-cyan">{icon}</span>
+                  <span className="text-ink/90">{text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </ScrollReveal>
 
       {/* Without vs with */}
       <ScrollReveal className="mt-28">

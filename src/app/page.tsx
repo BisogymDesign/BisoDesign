@@ -221,6 +221,22 @@ export default async function HomePage() {
             </ScrollReveal>
           ))}
         </div>
+        {/* Popular services — also tells Google which pages matter most */}
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {[
+            { href: "/website-redesign", label: "Already have a site?", title: "Website redesign services", note: "Modern, faster, rankings kept · from £395" },
+            { href: "/website-care-plans", label: "Keep it looked after", title: "Website care plans & maintenance", note: "Backups, security & changes · from £29/month" },
+            { href: "/catalog", label: "Need ideas?", title: "The design catalogue", note: "Shops, 360° product pages, apps & more" },
+          ].map((x, i) => (
+            <ScrollReveal key={x.href} delay={i * 0.08} className="h-full">
+              <Link href={x.href} className="glass neon group flex h-full flex-col rounded-2xl p-6">
+                <span className="font-label text-[10px] uppercase tracking-[0.2em] text-flare-cyan/80">{x.label}</span>
+                <span className="mt-2 font-heading text-lg font-bold transition-colors group-hover:text-flare-cyan">{x.title} →</span>
+                <span className="mt-1 text-sm text-muted">{x.note}</span>
+              </Link>
+            </ScrollReveal>
+          ))}
+        </div>
       </section>
 
       {/* ── Solutions library teaser ── */}
