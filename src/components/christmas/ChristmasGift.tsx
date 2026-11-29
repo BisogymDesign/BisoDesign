@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CHRISTMAS_OFFER } from "@/lib/season";
@@ -7,16 +8,17 @@ import { useCountdown, useSeason } from "./useSeason";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** 16 sparkles that burst out of the box when it opens. */
-const SPARKS = Array.from({ length: 16 }, (_, i) => {
-  const a = (i / 16) * Math.PI * 2;
-  const d = 110 + (i % 3) * 40;
-  return { dx: Math.cos(a) * d, dy: Math.sin(a) * d * 0.8 - 60, delay: (i % 4) * 0.05, gold: i % 2 === 0 };
+/** Sparkles that burst out of the gift when the offer is revealed. */
+const SPARKS = Array.from({ length: 18 }, (_, i) => {
+  const a = (i / 18) * Math.PI * 2;
+  const d = 90 + (i % 3) * 45;
+  return { dx: Math.cos(a) * d, dy: Math.sin(a) * d * 0.75 - 30, delay: (i % 4) * 0.06, gold: i % 2 === 0 };
 });
 
 /**
- * The homepage Christmas offer: a 3D gift box that slowly turns, opens when it scrolls
- * into view (or on click) and reveals the real discount, with a live countdown to the end date.
+ * The homepage Christmas offer: a cinematic gift photo (generated with Kling AI). When it
+ * scrolls into view the gift "opens" — a golden 15% OFF tag pops out with a burst of sparkles —
+ * next to a live countdown to the real end date. Click the photo to replay.
  */
 export default function ChristmasGift() {
   const { offer } = useSeason();
@@ -30,15 +32,20 @@ export default function ChristmasGift() {
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          window.setTimeout(() => setOpen(true), 450);
+          window.setTimeout(() => setOpen(true), 500);
           io.disconnect();
         }
       },
-      { threshold: 0.55 }
+      { threshold: 0.5 }
     );
     io.observe(el);
     return () => io.disconnect();
   }, [offer]);
+
+  const replay = () => {
+    setOpen(false);
+    window.setTimeout(() => setOpen(true), 60);
+  };
 
   if (!offer || !left) return null;
 
@@ -51,12 +58,12 @@ export default function ChristmasGift() {
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-16" aria-labelledby="xmas-offer-title">
-      <div className="xmas-panel relative overflow-hidden rounded-[2rem] p-8 md:p-14">
+      <div className="xmas-panel relative overflow-hidden rounded-[2rem] p-6 md:p-12">
         <div className="xmas-lights" aria-hidden />
-        <div className="relative grid items-center gap-12 md:grid-cols-[1.05fr_1fr]">
-          <div>
+        <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_1.15fr]">
+          <div className="order-2 lg:order-1">
             <p className="font-label text-xs font-bold uppercase tracking-[0.28em] text-[#f5c96a]">🎁 Your Christmas gift</p>
-            <h2 id="xmas-offer-title" className="mt-4 font-heading text-4xl font-extrabold leading-[1.05] md:text-6xl">
+            <h2 id="xmas-offer-title" className="mt-4 font-heading text-4xl font-extrabold leading-[1.05] md:text-5xl xl:text-6xl">
               Unwrap <span className="xmas-gold-text">{CHRISTMAS_OFFER.percent}% off</span> your new website.
             </h2>
             <p className="mt-5 max-w-lg text-ink/80 md:text-lg">
@@ -84,21 +91,29 @@ export default function ChristmasGift() {
             </div>
           </div>
 
-          {/* 3D gift box */}
+          {/* The gift */}
           <div
             ref={stageRef}
-            className={`gift-stage ${open ? "is-open" : ""}`}
-            onClick={() => setOpen((o) => !o)}
+            className={`gift-photo order-1 lg:order-2 ${open ? "is-open" : ""}`}
+            onClick={replay}
             role="button"
             tabIndex={0}
-            onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setOpen((o) => !o)}
-            aria-label={open ? "Close the gift" : "Open the gift"}
+            onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && replay()}
+            aria-label="Reveal the Christmas offer"
           >
-            <div className="gift-glow" aria-hidden />
-            <div className="gift-tag" aria-hidden={!open}>
-              <span className="block font-heading text-5xl font-extrabold leading-none md:text-6xl">{CHRISTMAS_OFFER.percent}%</span>
-              <span className="mt-1 block font-label text-xs font-bold uppercase tracking-[0.3em]">off</span>
+            <div className="gift-photo-frame">
+              <Image
+                src="/xmas/gift-kling.webp"
+                alt="A red Christmas gift box tied with a gold satin ribbon, surrounded by soft golden lights and snowflakes"
+                width={2000}
+                height={1129}
+                sizes="(min-width: 1024px) 600px, 100vw"
+                className="h-auto w-full"
+                priority={false}
+              />
+              <div className="gift-photo-flash" aria-hidden />
             </div>
+            <div className="gift-glow" aria-hidden />
             {SPARKS.map((s, i) => (
               <span
                 key={i}
@@ -107,29 +122,10 @@ export default function ChristmasGift() {
                 aria-hidden
               />
             ))}
-            <div className="gift-3d" aria-hidden>
-            <div className="gift-spin">
-              <div className="gift">
-                <div className="gift-body">
-                  <span className="gift-face gift-front" />
-                  <span className="gift-face gift-back" />
-                  <span className="gift-face gift-left" />
-                  <span className="gift-face gift-right" />
-                </div>
-                <div className="gift-lid">
-                  <span className="gift-lface gift-lfront" />
-                  <span className="gift-lface gift-lback" />
-                  <span className="gift-lface gift-lleft" />
-                  <span className="gift-lface gift-lright" />
-                  <span className="gift-ltop" />
-                  <span className="gift-bow gift-bow-l" />
-                  <span className="gift-bow gift-bow-r" />
-                  <span className="gift-knot" />
-                </div>
-              </div>
+            <div className="gift-tag" aria-hidden={!open}>
+              <span className="block font-heading text-4xl font-extrabold leading-none md:text-5xl">{CHRISTMAS_OFFER.percent}%</span>
+              <span className="mt-1 block font-label text-[11px] font-bold uppercase tracking-[0.3em]">off</span>
             </div>
-            </div>
-            <p className="gift-hint">{open ? "Tap to close" : "Tap to open"}</p>
           </div>
         </div>
       </div>
