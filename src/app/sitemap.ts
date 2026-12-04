@@ -23,7 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
-    ...solutions.map((s) => ({
+    // guides that point Google to a dedicated landing page (canonical) are left out of the sitemap
+    ...solutions.filter((s) => !["website-care-plan", "website-redesign"].includes(s.slug)).map((s) => ({
       url: `${SITE_URL}/solutions/${s.slug}`,
       lastModified: now,
       changeFrequency: "monthly" as const,

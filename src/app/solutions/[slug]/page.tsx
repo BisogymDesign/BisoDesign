@@ -23,13 +23,22 @@ export function generateStaticParams() {
   return solutions.map((s) => ({ slug: s.slug }));
 }
 
+/**
+ * Guides that have a dedicated, fuller landing page. The guide stays for visitors, but points
+ * Google at the landing page (canonical) so the two don't compete for the same searches.
+ */
+const DEDICATED: Record<string, { href: string; label: string }> = {
+  "website-care-plan": { href: "/website-care-plans", label: "See all care plans, prices & what's included" },
+  "website-redesign": { href: "/website-redesign", label: "See everything a redesign covers, with full prices" },
+};
+
 export function generateMetadata({ params }: Params): Metadata {
   const s = getSolution(params.slug);
   if (!s) return {};
   return {
     title: `${s.title} — from ${s.priceFrom}`,
     description: s.tagline,
-    alternates: { canonical: `/solutions/${s.slug}` },
+    alternates: { canonical: DEDICATED[s.slug]?.href ?? `/solutions/${s.slug}` },
     openGraph: { title: `${s.title} | BisoDesign`, description: s.tagline },
   };
 }
@@ -92,6 +101,15 @@ export default async function SolutionPage({ params }: Params) {
           {s.title}
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-muted">{s.tagline}</p>
+        {DEDICATED[s.slug] && (
+          <Link
+            href={DEDICATED[s.slug].href}
+            className="no-print glass neon neon-on mt-8 inline-flex items-center gap-3 rounded-2xl px-5 py-4 font-heading font-bold"
+          >
+            <span className="text-flare-cyan">★</span>
+            {DEDICATED[s.slug].label} →
+          </Link>
+        )}
         <div className="no-print mt-10 flex flex-wrap gap-3">
           <Link href={quoteHref} className="btn-primary">
             I want this →

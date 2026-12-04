@@ -625,6 +625,10 @@ body {
   transform: translate(-50%, -92%) scale(0.85) rotate(-6deg);
   opacity: 1;
 }
+.gift-tag-sm {
+  padding: 0.6rem 1rem;
+  border-radius: 1rem;
+}
 @media (min-width: 768px) {
   .is-open .gift-tag {
     transform: translate(-50%, -128%) scale(1) rotate(-6deg);

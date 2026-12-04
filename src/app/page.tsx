@@ -15,6 +15,7 @@ import { templates } from "@/data/templates";
 import OfferTerms from "@/components/christmas/OfferTerms";
 import ChristmasGift from "@/components/christmas/ChristmasGift";
 import HeroOfferBadge from "@/components/christmas/HeroOfferBadge";
+import HeroOfferCard from "@/components/christmas/HeroOfferCard";
 
 const pains = [
   {
@@ -98,13 +99,14 @@ export default async function HomePage() {
         <HeroScene />
         <div className="hero-floor" aria-hidden />
         <div className="scanline" aria-hidden />
-        <div className="relative z-10 mx-auto w-full max-w-6xl">
+        <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1fr_400px] xl:grid-cols-[1fr_440px]">
+          <div>
           <div className="max-w-3xl">
             <HeroOfferBadge />
             <p className="mt-6 font-label text-xs uppercase tracking-[0.28em] text-flare-peach/90">
               {content.tagline}
             </p>
-            <h1 className="mt-4 font-heading text-4xl font-extrabold leading-[1.05] sm:text-5xl md:text-6xl xl:text-7xl">
+            <h1 className="mt-4 font-heading text-4xl font-extrabold leading-[1.05] sm:text-5xl md:text-6xl lg:text-[3.5rem] xl:text-[4rem]">
               {content.heroTitle.split(". ").map((part, i, arr) => (
                 <span key={i} className={i === arr.length - 1 ? "block text-gradient" : "block"}>
                   {part}
@@ -138,8 +140,19 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
+          </div>
+
+          {/* Seasonal offer, visible without scrolling on larger screens (renders nothing outside the offer dates) */}
+          <div className="hidden lg:block">
+            <HeroOfferCard />
+          </div>
         </div>
       </section>
+
+      {/* ── Seasonal offer for phones & tablets, straight after the hero (desktop shows it inside the hero) ── */}
+      <div className="lg:hidden">
+        <ChristmasGift />
+      </div>
 
       {/* ── Highlights ── */}
       <section className="mx-auto max-w-6xl px-6 pt-20">
@@ -359,9 +372,6 @@ export default async function HomePage() {
           </div>
         </section>
       )}
-
-      {/* ── Seasonal offer (renders nothing outside the offer dates) ── */}
-      <ChristmasGift />
 
       {/* ── Pricing ── */}
       <section id="pricing" className="mx-auto max-w-6xl scroll-mt-28 px-6 py-24">

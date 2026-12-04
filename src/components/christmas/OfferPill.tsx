@@ -15,6 +15,15 @@ export default function OfferPill() {
   const left = useCountdown(CHRISTMAS_OFFER.ends);
   const pathname = usePathname();
   const [dismissed, setDismissed] = useState(true);
+  // On the homepage the offer is already in the hero, so the pill waits until you scroll past it.
+  const [pastHero, setPastHero] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.9);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     try {
@@ -33,7 +42,7 @@ export default function OfferPill() {
     }
   };
 
-  const show = offer && !dismissed && left !== null && !pathname.startsWith("/admin");
+  const show = offer && !dismissed && left !== null && !pathname.startsWith("/admin") && (pathname !== "/" || pastHero);
 
   return (
     <AnimatePresence>

@@ -5,9 +5,11 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 
+// `desktop: false` → phone menu only (on desktop the logo already links home).
 const LINKS = [
-  { href: "/", label: "Home" },
+  { href: "/", label: "Home", desktop: false },
   { href: "/services", label: "Services" },
+  { href: "/website-care-plans", label: "Care plans" },
   { href: "/solutions", label: "Solutions" },
   { href: "/templates", label: "Templates" },
   { href: "/catalog", label: "Catalogue" },
@@ -50,14 +52,14 @@ export default function Navbar({ brand }: { brand: string }) {
           <span className="text-gradient">{brand}</span>
         </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
-          {LINKS.map((link) => {
+        <ul className="hidden items-center gap-0.5 lg:flex">
+          {LINKS.filter((link) => link.desktop !== false).map((link) => {
             const active = isActive(pathname, link.href);
             return (
               <li key={link.href} className="relative">
                 <Link
                   href={link.href}
-                  className={`relative block rounded-full px-4 py-2 font-label text-xs uppercase tracking-[0.14em] transition-colors hover:text-ink ${
+                  className={`relative block rounded-full px-3 py-2 font-label text-xs uppercase tracking-[0.12em] transition-colors hover:text-ink xl:px-4 ${
                     active ? "text-ink" : "text-muted"
                   }`}
                 >
