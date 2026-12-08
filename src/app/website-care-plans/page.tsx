@@ -5,9 +5,12 @@ import { carePlans } from "@/data/care";
 import ScrollReveal from "@/components/ScrollReveal";
 import PricingCard from "@/components/PricingCard";
 import FaqAccordion from "@/components/FaqAccordion";
+import SiteCheckStrip from "@/components/SiteCheckStrip";
+import GuideLinks from "@/components/GuideLinks";
 
 export const metadata: Metadata = {
-  title: "Website Care Plans & Maintenance Packages UK — from £29/month",
+  // kept under 60 characters so Google shows all of it
+  title: { absolute: "Website Maintenance & Care Plans UK, £29/mo | BisoDesign" },
   description:
     "Website maintenance packages for UK businesses: backups, security updates, uptime monitoring, monthly changes and plain-English Google reports. Three care plans with fixed monthly prices from £29, looked after remotely anywhere in the UK.",
   alternates: { canonical: "/website-care-plans" },
@@ -149,11 +152,15 @@ export default function WebsiteCarePlansPage() {
           <a href="#plans" className="btn-primary">
             Choose a plan
           </a>
-          <Link href="/about?interest=care-check#contact" className="btn-ghost">
+          <Link href="/free-website-check" className="btn-ghost">
             Free website health check
           </Link>
         </div>
         <p className="mt-5 font-label text-xs uppercase tracking-[0.16em] text-muted">From £29/month · No long contract · Remote care anywhere in the UK</p>
+      </ScrollReveal>
+
+      <ScrollReveal className="mt-20">
+        <SiteCheckStrip id="care-check" title="How is your website doing today?" text="Check it free in about ten seconds and see what a care plan would fix first." />
       </ScrollReveal>
 
       {/* Included */}
@@ -344,6 +351,10 @@ export default function WebsiteCarePlansPage() {
         <FaqAccordion items={FAQ} />
       </div>
 
+      <ScrollReveal className="mt-24">
+        <GuideLinks slugs={["website-maintenance-checklist", "website-maintenance-cost"]} />
+      </ScrollReveal>
+
       {/* CTA */}
       <ScrollReveal className="mt-24">
         <div className="glass neon neon-on hud relative overflow-hidden rounded-3xl p-10 text-center">
@@ -354,7 +365,7 @@ export default function WebsiteCarePlansPage() {
               Start with a free health check. I&apos;ll look at your site and recommend the simplest plan that covers what you
               need — even if that&apos;s the smallest one.
             </p>
-            <Link href="/about?interest=care-check#contact" className="btn-primary mt-8">
+            <Link href="/free-website-check" className="btn-primary mt-8">
               Get my free health check
             </Link>
           </div>

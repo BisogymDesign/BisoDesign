@@ -11,6 +11,7 @@ import LiveDemo from "@/components/LiveDemo";
 import SavingsCalculator from "@/components/SavingsCalculator";
 import Comparison from "@/components/Comparison";
 import SiteMockup from "@/components/SiteMockup";
+import SiteCheckForm from "@/components/SiteCheckForm";
 import { templates } from "@/data/templates";
 import OfferTerms from "@/components/christmas/OfferTerms";
 import ChristmasGift from "@/components/christmas/ChristmasGift";
@@ -169,6 +170,41 @@ export default async function HomePage() {
             </ScrollReveal>
           ))}
         </div>
+      </section>
+
+      {/* ── Already have a website? Free check, redesign and care plans ── */}
+      <section className="mx-auto max-w-6xl px-6 pt-24" aria-labelledby="existing-site">
+        <ScrollReveal>
+          <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-[#0d0b13]/85 lg:grid lg:grid-cols-[1.2fr_1fr]">
+            <div className="p-7 md:p-12">
+              <h2 id="existing-site" className="text-balance font-heading text-3xl font-bold md:text-5xl">
+                Already have a website? <span className="text-gradient">Check it free.</span>
+              </h2>
+              <p className="mb-7 mt-4 max-w-lg text-muted md:text-lg">
+                See in about ten seconds whether customers can find it, use it on a phone and trust it. No email needed.
+              </p>
+              <SiteCheckForm id="home-check" />
+            </div>
+            <div className="grid border-t border-white/10 lg:border-l lg:border-t-0">
+              {[
+                { href: "/website-redesign", title: "Website redesign", text: "A faster, modern site that keeps the Google rankings you've earned.", price: "from £395" },
+                { href: "/website-care-plans", title: "Website care plans", text: "Backups, security, monitoring and monthly changes, all looked after.", price: "from £29/month" },
+              ].map((x) => (
+                <Link
+                  key={x.href}
+                  href={x.href}
+                  className="group flex flex-col justify-center border-white/10 p-7 transition-colors hover:bg-white/[0.04] md:px-10 [&+&]:border-t"
+                >
+                  <span className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <span className="font-heading text-xl font-bold transition-colors group-hover:text-flare-cyan">{x.title}</span>
+                    <span className="font-heading font-bold text-flare-peach">{x.price}</span>
+                  </span>
+                  <span className="mt-2 text-muted">{x.text}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </ScrollReveal>
       </section>
 
       {/* ── Empathy: sound familiar? ── */}

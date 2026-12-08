@@ -3,71 +3,22 @@ import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
 import { solutions } from "@/data/solutions";
 import { carePlans } from "@/data/care";
-import type { PricingPackage } from "@/types/content";
+import { redesignPackages as PACKAGES } from "@/data/redesign";
 import ScrollReveal from "@/components/ScrollReveal";
 import PricingCard from "@/components/PricingCard";
 import FaqAccordion from "@/components/FaqAccordion";
 import BeforeAfter from "@/components/BeforeAfter";
 import OfferTerms from "@/components/christmas/OfferTerms";
+import SiteCheckStrip from "@/components/SiteCheckStrip";
+import GuideLinks from "@/components/GuideLinks";
 
 export const metadata: Metadata = {
-  title: "Website Redesign Services UK — Bespoke, Hand-Coded Redesigns",
+  // kept under 60 characters so Google shows all of it
+  title: { absolute: "Website Redesign Services UK, from £395 | BisoDesign" },
   description:
     "Bespoke website redesign services for UK businesses: exactly what's included and clear fixed prices from £395. A faster, modern site that wins more enquiries — while protecting the Google rankings you've already earned.",
   alternates: { canonical: "/website-redesign" },
 };
-
-/** Redesign packages — prices match the rest of the site (redesign guide £395, Ignite £1,095, Nova £2,095). */
-const PACKAGES: PricingPackage[] = [
-  {
-    id: "rd-refresh",
-    name: "Refresh",
-    price: "£395",
-    priceNote: "from",
-    tagline: "For small sites that need a modern look, real speed and a clear path to contact you.",
-    features: [
-      "Up to 5 pages redesigned & rebuilt in clean code",
-      "Your existing content moved across and tidied up",
-      "Mobile-first design with click-to-call & WhatsApp",
-      "301 redirects + SEO basics so rankings are kept",
-      "Before/after speed comparison",
-      "Around 2 weeks",
-    ],
-    highlighted: false,
-  },
-  {
-    id: "rd-grow",
-    name: "Grow",
-    price: "£1,095",
-    priceNote: "from",
-    tagline: "For businesses ready to turn their website into a steady source of enquiries.",
-    features: [
-      "Up to 10 pages, fully redesigned",
-      "Copy rewritten to win enquiries",
-      "Enquiries sent straight to your WhatsApp or email",
-      "Online booking or quote request form",
-      "Reviews section + local SEO pages",
-      "3–4 weeks",
-    ],
-    highlighted: true,
-  },
-  {
-    id: "rd-transform",
-    name: "Transform",
-    price: "£2,095",
-    priceNote: "from",
-    tagline: "For moving up to an online shop, a platform or custom features.",
-    features: [
-      "Fully custom design + interactive elements",
-      "E-commerce, payments or a custom admin panel",
-      "Custom automations (CRM, invoices, follow-ups)",
-      "Full SEO migration for larger sites",
-      "Priority support during the build",
-      "5–8 weeks",
-    ],
-    highlighted: false,
-  },
-];
 
 /** Everything a redesign can cover, grouped the way clients think about it. */
 const CAPABILITIES = [
@@ -255,6 +206,10 @@ export default function WebsiteRedesignPage() {
         </ScrollReveal>
       </div>
 
+      <ScrollReveal className="mt-20">
+        <SiteCheckStrip id="redesign-check" title="Not sure you need one?" text="Check your current website first. It takes about ten seconds, and if it's in good shape I'll say so." />
+      </ScrollReveal>
+
       {/* Signs */}
       <ScrollReveal className="mt-28">
         <p className="hud-label">Sound familiar?</p>
@@ -424,6 +379,10 @@ export default function WebsiteRedesignPage() {
       <div className="mt-10 max-w-3xl">
         <FaqAccordion items={FAQ} />
       </div>
+
+      <ScrollReveal className="mt-24">
+        <GuideLinks slugs={["website-redesign-checklist", "website-redesign-cost"]} />
+      </ScrollReveal>
 
       {/* CTA */}
       <ScrollReveal className="mt-24">

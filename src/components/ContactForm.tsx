@@ -29,6 +29,19 @@ export default function ContactForm() {
       params.get("offer") === "christmas" && isOfferActive()
         ? `\nI'd like to use the ${CHRISTMAS_OFFER.name} (${CHRISTMAS_OFFER.percent}% off).`
         : "";
+    // Coming from the free website check: bring the result along (it lives only in this browser tab).
+    if (params.get("interest") === "site-check" && messageRef.current && !messageRef.current.value) {
+      try {
+        const r = JSON.parse(sessionStorage.getItem("site-check") ?? "null") as { host: string; score: number; issues: string[] } | null;
+        if (r) {
+          const list = r.issues.length ? `\n\nIt mentioned:\n${r.issues.map((i) => `- ${i}`).join("\n")}` : "";
+          messageRef.current.value = `Hi! I ran your free website check on ${r.host} and it scored ${r.score}/100.${list}\n\nWhat I'd like help with: `;
+          return;
+        }
+      } catch {
+        /* storage unavailable — fall through to the normal message */
+      }
+    }
     if (interest && messageRef.current && !messageRef.current.value) {
       messageRef.current.value = `Hi! I'm interested in ${interest}.${offerNote}\n\nMy business: \nWhat I'd like to achieve: `;
     }

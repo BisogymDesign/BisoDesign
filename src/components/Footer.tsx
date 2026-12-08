@@ -5,6 +5,8 @@ const NAV = [
   { href: "/services", label: "Services" },
   { href: "/website-redesign", label: "Website redesign" },
   { href: "/website-care-plans", label: "Website care plans" },
+  { href: "/free-website-check", label: "Free website check" },
+  { href: "/guides", label: "Guides" },
   { href: "/solutions", label: "Solutions" },
   { href: "/templates", label: "Templates" },
   { href: "/catalog", label: "Catalogue" },
